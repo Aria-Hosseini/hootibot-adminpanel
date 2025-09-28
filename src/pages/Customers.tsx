@@ -1,54 +1,114 @@
+import { useState } from "react";
 import Sidebar from "../components/Sidebar";
 
-export default function Customers (){
-
-  type Customers ={
+export default function Customers() {
+  type Customers = {
     id: number;
-    name:string;
+    name: string;
     subscribtion: string;
-  }
+  };
+
   const customers: Customers[] = [
-  { id: 1, name: "Aria", subscribtion: "gold" },
-  { id: 2, name: "Nima", subscribtion: "silver" },
-  { id: 3, name: "Sara", subscribtion: "bronze" },
-  { id: 4, name: "Mona", subscribtion: "platinum" },
-  { id: 5, name: "Amir", subscribtion: "gold" },
+    { id: 1, name: "Aria", subscribtion: "gold" },
+    { id: 2, name: "Nima", subscribtion: "silver" },
+    { id: 3, name: "Sara", subscribtion: "bronze" },
+    { id: 4, name: "Mona", subscribtion: "platinum" },
+    { id: 5, name: "Amir", subscribtion: "gold" },
   ];
 
-    return(
-        <>
-        <div className="flex flex-row-reverse">
-          <Sidebar />
-            <main dir="rtl" className="flex-1 p-6 bg-gray-50">
-             <h2 className="text-2xl font-bold mb-6 text-gray-800">مشتریان</h2>
-              <div className="bg-white rounded-2xl shadow-md p-4 w-300">
-                {
-                  customers.map((item) => (
-                  <div key={item.id} 
-                    className="flex items-center justify-between p-4 mb-3 bg-gradient-to-r from-indigo-50 to-purple-50 
-                    border border-indigo-100 rounded-xl shadow-sm hover:shadow-lg transition duration-300">
-  
-                  <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 flex items-center justify-center rounded-full bg-indigo-500 text-white font-bold">
+  // state برای سرچ و مرتب‌سازی
+  const [query, setQuery] = useState("");
+  const [sortOrder, setSortOrder] = useState("");
+
+  // فیلتر + مرتب‌سازی
+  const filteredCustomers = customers
+    .filter((item) =>
+      item.name.toLowerCase().includes(query.toLowerCase())
+    )
+    .sort((a, b) => {
+      if (sortOrder === "newest") {
+        return b.id - a.id; // جدیدترین (id بزرگتر)
+      } else if (sortOrder === "oldest") {
+        return a.id - b.id; // قدیمی‌تر (id کوچکتر)
+      }
+      return 0; // بدون مرتب‌سازی
+    });
+
+  return (
+    <>
+      <div className="flex flex-row-reverse">
+        <Sidebar />
+        <main dir="rtl" className="flex-1 p-6 bg-gray-50">
+          <h2 className="text-2xl font-bold mb-6 text-gray-800">مشتریان</h2>
+          <div className="bg-white rounded-2xl shadow-md p-4 w-300">
+            <div className="flex flex-row items-center justify-between">
+              {/* فیلد جستجو */}
+              <input
+                type="text"
+                placeholder="جستجو"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                className="p-3 m-3 bg-[#ffffff] shadow-2xl rounded-xl border border-[#615FFF] 
+                focus:outline-none focus:ring-2 focus:ring-[#615FFF] focus:border-[#615FFF] 
+                transition-all duration-200 ease-in-out"
+              />
+
+              <select
+                id="sort"
+                name="sort"
+                value={sortOrder}
+                onChange={(e) => setSortOrder(e.target.value)}
+                className="
+                  p-3 px-4 m-3 w-60
+                  bg-white
+                  border border-[#615FFF]
+                  rounded-2xl shadow-xl
+                  text-gray-500 font-sm
+                  focus:outline-none focus:ring-2 focus:ring-[#615FFF] focus:border-[#615FFF]
+                  transition-all duration-200 ease-in-out
+                  cursor-pointer
+                "
+              >
+                <option value="">مرتب‌سازی</option>
+                <option value="newest">جدیدترین</option>
+                <option value="oldest">قدیمی‌ترین</option>
+              </select>
+            </div>
+
+            {filteredCustomers.map((item) => (
+              <div
+                key={item.id}
+                className="flex items-center justify-between p-4 mb-3 bg-gradient-to-r from-indigo-50 to-purple-50 
+                  border border-indigo-100 rounded-xl shadow-sm hover:shadow-lg transition duration-300"
+              >
+                <div className="flex items-center gap-3">
+                  <div className="w-12 h-12 flex items-center justify-center rounded-full bg-[#615FFF] text-white font-bold">
                     {item.name[0]}
                   </div>
                   <div>
-                    <p className="font-semibold text-gray-800">👤 نام: {item.name}</p>
-                    <p className="text-sm text-gray-600">👑 اشتراک: {item.subscribtion}</p>
+                    <p className="font-semibold text-gray-800">
+                      👤 نام: {item.name}
+                    </p>
+                    <p className="text-sm text-gray-600">
+                      👑 اشتراک: {item.subscribtion}
+                    </p>
                   </div>
-                  </div>
-
-                  <button className="px-3 py-1 bg-indigo-500 text-white text-sm rounded-lg hover:bg-indigo-600 transition">
-                    جزئیات
-                  </button>
                 </div>
-              ))
-             }
-           </div>
-   
+
+                <button className="px-3 py-1 bg-[#615FFF] text-white text-sm rounded-lg hover:bg-indigo-600 transition">
+                  جزئیات
+                </button>
+              </div>
+            ))}
+
+            {filteredCustomers.length === 0 && (
+              <p className="text-center text-gray-500 mt-4">
+                هیچ کاربری پیدا نشد
+              </p>
+            )}
+          </div>
         </main>
-        </div>
-      
-        </>
-    )
+      </div>
+    </>
+  );
 }

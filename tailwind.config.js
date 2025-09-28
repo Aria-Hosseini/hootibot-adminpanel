@@ -1,12 +1,12 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   content: [
-    "./src/**/*.{js,ts,jsx,tsx}", // مسیر فایل‌های پروژه
+    "./src/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {
     extend: {
       fontFamily: {
-        vazir: ['Vazirmatn', 'sans-serif'], // تعریف فونت وزیر
+        vazir: ['Vazirmatn', 'sans-serif'],
       },
     },
   },

@@ -3,7 +3,7 @@ export default function Topbar() {
   return (
     <header
       dir="rtl"
-      className="h-16 bg-[#7c3aed] text-white flex items-center justify-between px-4 shadow-md"
+      className="h-16 bg-indigo-500 text-white flex items-center justify-between px-4"
     >
       <div className="flex items-center gap-3">
         

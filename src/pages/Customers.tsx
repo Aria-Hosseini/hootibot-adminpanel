@@ -16,22 +16,20 @@ export default function Customers() {
     { id: 5, name: "Amir", subscribtion: "gold" },
   ];
 
-  // state برای سرچ و مرتب‌سازی
   const [query, setQuery] = useState("");
   const [sortOrder, setSortOrder] = useState("");
 
-  // فیلتر + مرتب‌سازی
   const filteredCustomers = customers
     .filter((item) =>
       item.name.toLowerCase().includes(query.toLowerCase())
     )
     .sort((a, b) => {
       if (sortOrder === "newest") {
-        return b.id - a.id; // جدیدترین (id بزرگتر)
+        return b.id - a.id;
       } else if (sortOrder === "oldest") {
-        return a.id - b.id; // قدیمی‌تر (id کوچکتر)
+        return a.id - b.id;
       }
-      return 0; // بدون مرتب‌سازی
+      return 0;
     });
 
   return (
@@ -42,7 +40,6 @@ export default function Customers() {
           <h2 className="text-2xl font-bold mb-6 text-gray-800">مشتریان</h2>
           <div className="bg-white rounded-2xl shadow-md p-4 w-300">
             <div className="flex flex-row items-center justify-between">
-              {/* فیلد جستجو */}
               <input
                 type="text"
                 placeholder="جستجو"

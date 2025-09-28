@@ -7,6 +7,8 @@ import Setting from "./pages/Setting"
 import Announcement from "./pages/Announcement"
 import ProgressBar from "./components/ProgressBar"
 import Topbar from "./components/Topbar"
+import Stats from "./pages/Stats"
+import Accounting from "./pages/Accounting"
 
 function App() {
 
@@ -22,6 +24,8 @@ function App() {
           <Route path="/robots" element={<Robots />}/>
           <Route path="/setting" element={<Setting />}/>
           <Route path="/announcement" element={<Announcement />}/>
+          <Route path="/stats" element={<Stats />}/>
+          <Route path="/accounting" element={<Accounting />}/>
         </Routes>
       </Router>
 

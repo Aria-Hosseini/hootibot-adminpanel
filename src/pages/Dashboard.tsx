@@ -1,6 +1,23 @@
+import RegistrationChart from "../components/RegistrationChart";
 import Sidebar from "../components/Sidebar";
+import { FiUser } from "react-icons/fi";
+import { Link } from "react-router-dom";
 
 export default function Dashboard() {
+
+  type Topusers = {
+    name:string;
+    activityCount:number;
+  }
+
+  const topUsers :Topusers[]= [
+  { name: "کاربر ۱", activityCount: 120 },
+  { name: "کاربر ۲", activityCount: 110 },
+  { name: "کاربر ۳", activityCount: 98 },
+  { name: "کاربر ۴", activityCount: 87 },
+  { name: "کاربر ۵", activityCount: 80 },
+];
+
   return (
     <div className="flex flex-row-reverse">
       <Sidebar />
@@ -59,6 +76,57 @@ export default function Dashboard() {
             </tbody>
           </table>
         </div>
+
+<div className="mt-10 flex justify-center">
+  <div className="flex flex-row-reverse gap-6 bg-white rounded-2xl shadow-md p-6 w-full max-w-7xl h-[600px]">
+    <div className="flex-1 h-full flex items-center justify-center">
+      <RegistrationChart />
+    </div>
+
+    <div className="w-80 h-full flex flex-col">
+      <h2 className="text-lg font-bold mb-4 font-vazir">۵ کاربر برتر</h2>
+      <div className="flex-1 overflow-y-auto space-y-2" >
+      {topUsers.map((user, index) => (
+      <div
+        key={index}
+        className="flex items-center justify-between space-y-5 bg-white border border-gray-200 rounded-xl px-4 py-3 shadow hover:shadow-md transition"
+      >
+        <div className="flex items-center gap-3">
+          <div className="bg-indigo-100 text-indigo-600 p-2 rounded-full">
+            <FiUser size={20} />
+          </div>
+          <div className="flex flex-col">
+            <span className="text-sm font-vazir text-gray-800 font-semibold">
+              {user.name}
+            </span>
+            <span className="text-xs text-gray-500 font-vazir">
+              فعالیت‌ها: {user.activityCount}
+            </span>
+          </div>
+        </div>
+        <span className="text-xs font-bold text-indigo-500 font-vazir">
+          رتبه #{index + 1}
+        </span>
+      </div>
+    ))}
+
+    <div className="mt-5">
+     <Link
+        to="/customers"
+        className=" bg-indigo-500 hover:bg-indigo-600 text-white text-sm font-vazir py-2 px-4 rounded-lg text-center transition"
+      >
+        مشاهده همه مشتریان
+      </Link>
+    </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
       </main>
     </div>
   );

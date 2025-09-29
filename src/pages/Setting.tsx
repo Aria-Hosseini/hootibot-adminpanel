@@ -1,9 +1,11 @@
 import Sidebar from "../components/Sidebar";
+import { useTheme } from "../context/ThemeContext";
 
 export default function Setting() {
+  const { theme, changeTheme } = useTheme();
 
   return (
-    <div className="flex flex-row-reverse">
+    <div className="flex flex-row-reverse dark:bg-gray-900">
       <Sidebar />
       <main
         dir="rtl"
@@ -13,9 +15,14 @@ export default function Setting() {
           تنظیمات
         </h2>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-          
-        </div>
+        <button
+          className="bg-indigo-600 py-2 px-4 rounded-md text-white"
+          onClick={changeTheme}
+        >
+          تغییر تم {theme === "dark" ? "دارک" : "لایت"}
+        </button>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6"></div>
       </main>
     </div>
   );

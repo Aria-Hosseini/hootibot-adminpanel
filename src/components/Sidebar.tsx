@@ -26,25 +26,25 @@ export default function Sidebar() {
   ];
 
   return (
-      <div
-        dir="rtl"
-        className={`flex flex-col bg-gradient-to-b from-indigo-500 to-indigo-600 transition-all duration-300 shadow-2xl m-5 ${
-        isOpen ? "w-52 p-6" : "w-16 p-2"
-        } rounded-xl`}
-        style={{
+    <div
+      dir="rtl"
+      className={`flex flex-col  bg-gradient-to-b from-indigo-500 to-indigo-600 transition-all duration-300 shadow-2xl m-5 ${
+        isOpen ? "w-min p-6" : "w-16 p-2"
+      } rounded-xl`}
+      style={{
         boxShadow: "inset 0 4px 8px rgba(0, 0, 0, 0.2)",
-        }}
-      >
-
- 
+      }}
+    >
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="mb-6 self-start p-2 hover:bg-blue-400 rounded-md transition font-vazir"
+        className="text-white mb-6 self-start p-2 hover:bg-blue-400 rounded-md transition font-vazir"
       >
         <FiMenu size={26} />
       </button>
 
-      <ul className="flex flex-col space-y-4">
+      <ul
+        className={`flex flex-col space-y-4 ${!isOpen ? "items-center" : ""}`}
+      >
         {menuItems.map((item, idx) => {
           const isActive = location.pathname === item.path;
 
@@ -52,11 +52,11 @@ export default function Sidebar() {
             <li key={idx}>
               <Link
                 to={item.path}
-                className={`flex items-center gap-3 w-full p-2 rounded-md transition font-vazir text-neutral-800
+                className={`flex items-center gap-3 w-full p-2 rounded-md transition font-vazir text-white ${
+                  !isOpen ? "w-min" : ""
+                }
                   ${
-                    isActive
-                      ? "bg-indigo-700 text-white shadow-md"
-                      : "hover:bg-blue-400"
+                    isActive ? "bg-indigo-700 shadow-md" : "hover:bg-blue-400"
                   }`}
               >
                 <span className="text-xl">{item.icon}</span>
@@ -68,6 +68,9 @@ export default function Sidebar() {
           );
         })}
       </ul>
+      <div className="flex items-center justify-center mt-10">
+        <span className="text-sm text-amber-50">{isOpen ? "vesion 1.0.0": "v.1"}</span>
+      </div>
     </div>
   );
 }

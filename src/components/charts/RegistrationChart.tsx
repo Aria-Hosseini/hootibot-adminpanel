@@ -9,8 +9,11 @@ import {
   Tooltip,
   Legend,
 } from "chart.js";
+import type { ChartOptions } from "chart.js";
 
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend);
+
+const lineColor = "#7c3aed";
 
 const data = {
   labels: [
@@ -22,7 +25,7 @@ const data = {
     {
       label: "تعداد ثبت‌نامی‌ها",
       data: [30, 45, 60, 50, 70, 90, 85, 60, 75, 95, 100, 120],
-      borderColor: "#7c3aed",
+      borderColor: lineColor,
       backgroundColor: "rgba(124, 58, 237, 0.2)",
       tension: 0.4,
       fill: true,
@@ -30,12 +33,36 @@ const data = {
   ],
 };
 
-const options = {
+const shadowPlugin = {
+  id: "shadowLine",
+  beforeDatasetsDraw(chart: any) {
+    const { ctx } = chart;
+    chart.data.datasets.forEach((_dataset: any, i: number) => {
+      const meta = chart.getDatasetMeta(i);
+      if (!meta.hidden) {
+        ctx.save();
+        ctx.shadowColor = lineColor;
+        ctx.shadowBlur = 26;
+        ctx.shadowOffsetX = 0;
+        ctx.shadowOffsetY = 20;
+        ctx.lineWidth = 3;
+
+        ctx.strokeStyle = lineColor;
+        ctx.beginPath();
+        meta.dataset.draw(ctx);
+        ctx.stroke();
+        ctx.restore();
+      }
+    });
+  },
+};
+
+const options: ChartOptions<"line"> = {
   responsive: true,
-  maintainAspectRatio: false, 
+  maintainAspectRatio: false,
   plugins: {
     legend: {
-      position: "top" as const,
+      position: "top",
     },
   },
   scales: {
@@ -46,5 +73,5 @@ const options = {
 };
 
 export default function RegistrationChart() {
-  return <Line data={data} options={options} />;
+  return <Line data={data} options={options} plugins={[shadowPlugin]} />;
 }

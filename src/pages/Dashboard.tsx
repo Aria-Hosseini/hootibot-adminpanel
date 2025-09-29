@@ -1,4 +1,4 @@
-import RegistrationChart from "../components/RegistrationChart";
+import RegistrationChart from "../components/charts/RegistrationChart";
 import Sidebar from "../components/Sidebar";
 import { FiUser } from "react-icons/fi";
 import { Link } from "react-router-dom";

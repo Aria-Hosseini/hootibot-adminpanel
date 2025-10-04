@@ -28,9 +28,9 @@ function generateRandomData(length: number, min = 50, max = 300): number[] {
 }
 
 export default function Linechart() {
-
-    const option: ChartOptions<"line"> = {
+  const option: ChartOptions<"line"> = {
     responsive: true,
+    maintainAspectRatio: false, // ❗️ کلید رسپانسیو شدن نسبت به ارتفاع دیو
     plugins: {
       legend: {
         position: "top",
@@ -39,6 +39,9 @@ export default function Linechart() {
         display: true,
         text: "روند کاربران در سال ۲۰۲۵",
       },
+    },
+    layout: {
+      padding: 10,
     },
   };
 
@@ -60,14 +63,14 @@ export default function Linechart() {
     datasets: [
       {
         label: "کاربران جدید",
-        data: generateRandomData(12), 
+        data: generateRandomData(12),
         borderColor: "rgb(75, 192, 192)",
         backgroundColor: "rgba(75, 192, 192, 0.2)",
-        tension: 0.3, 
+        tension: 0.3,
       },
       {
         label: "کاربران فعال",
-        data: generateRandomData(12), 
+        data: generateRandomData(12),
         borderColor: "rgb(217, 17, 17)",
         backgroundColor: "rgba(217, 17, 17, 0.2)",
         tension: 0.3,
@@ -75,5 +78,9 @@ export default function Linechart() {
     ],
   };
 
-  return <Line options={option} data={data} />;
+  return (
+    <div className="w-full h-[250px] sm:h-[250px] md:h-[500px] lg:h-[300px]">
+      <Line options={option} data={data} />
+    </div>
+  );
 }

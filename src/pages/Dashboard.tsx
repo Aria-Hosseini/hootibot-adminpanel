@@ -18,7 +18,7 @@ export default function Dashboard() {
   ];
 
   return (
-    <div className="flex flex-row-reverse dark:bg-gray-900">
+    <div className="flex flex-col md:flex md:flex-row-reverse  dark:bg-gray-900">
       <Sidebar />
 
       <main
@@ -94,16 +94,16 @@ export default function Dashboard() {
         </div>
 
         <div className="mt-10 flex justify-center">
-          <div className="flex flex-row-reverse gap-6 bg-white dark:bg-gray-900 rounded-2xl shadow-md p-6 w-full max-w-7xl h-[600px]">
-            <div className="flex-1 h-full flex items-center justify-center">
+          <div className="flex flex-col-reverse lg:flex-row-reverse gap-6 bg-white dark:bg-gray-900 rounded-2xl shadow-md p-6 w-full max-w-7xl h-auto lg:h-[600px]">
+            <div className="w-full lg:flex-1 h-[300px] lg:h-full flex items-center justify-center">
               <RegistrationChart />
             </div>
 
-            <div className="w-80 h-full flex flex-col">
+            <div className="w-full lg:w-80 h-auto lg:h-full flex flex-col">
               <h2 className="text-lg font-bold mb-4 font-vazir dark:text-gray-100">
                 ۵ کاربر برتر
               </h2>
-              <div className="flex-1 overflow-y-auto space-y-2">
+              <div className="flex-1 space-y-2">
                 {topUsers.map((user, index) => (
                   <div
                     key={index}

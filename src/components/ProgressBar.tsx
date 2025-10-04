@@ -46,7 +46,6 @@ export default function ProgressBar() {
         left: 0,
         width: "100%",
         height: "4px",
-        backgroundColor: "#7C3AED",
         zIndex: 9999,
         opacity: opacity,
         transition: "opacity 0.3s ease",

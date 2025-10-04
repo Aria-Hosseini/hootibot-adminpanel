@@ -34,20 +34,20 @@ export default function Customers() {
 
   return (
     <>
-      <div className="flex flex-row-reverse dark:bg-gray-900">
+      <div className="flex flex-col-reverse md:flex-row-reverse dark:bg-gray-900">
         <Sidebar />
         <main dir="rtl" className="flex-1 p-6 bg-gray-50 dark:bg-gray-900">
           <h2 className="text-2xl font-bold mb-6 text-gray-800 dark:text-gray-100">
             مشتریان
           </h2>
-          <div className="bg-white rounded-2xl shadow-md p-4 w-full dark:bg-gray-800 dark:border dark:border-gray-700">
-            <div className="flex flex-row items-center justify-between">
+          <div className="mx-auto bg-white rounded-2xl shadow-md p-4 w-full dark:bg-gray-800 dark:border dark:border-gray-700">
+            <div className="flex flex-col mb-5 md:flex-row items-start md:items-center justify-between gap-4 md:gap-0">
               <input
                 type="text"
                 placeholder="جستجو"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                className="p-3 m-3 bg-[#ffffff] shadow-2xl rounded-xl border border-[#615FFF] 
+                className="w-full md:w-auto p-3 m-0 bg-[#ffffff] shadow-2xl rounded-xl border border-[#615FFF] 
                 focus:outline-none focus:ring-2 focus:ring-[#615FFF] focus:border-[#615FFF] 
                 transition-all duration-200 ease-in-out
                 dark:bg-gray-700 dark:text-gray-100 dark:placeholder-gray-400 dark:border-gray-600"
@@ -58,8 +58,8 @@ export default function Customers() {
                 name="sort"
                 value={sortOrder}
                 onChange={(e) => setSortOrder(e.target.value)}
-                className="
-                  p-3 px-4 m-3 w-60
+                className="w-full md:w-60
+                  p-3 px-4
                   bg-white
                   border border-[#615FFF]
                   rounded-2xl shadow-xl
@@ -67,8 +67,7 @@ export default function Customers() {
                   focus:outline-none focus:ring-2 focus:ring-[#615FFF] focus:border-[#615FFF]
                   transition-all duration-200 ease-in-out
                   cursor-pointer
-                  dark:bg-gray-700 dark:text-gray-100 dark:border-gray-600 dark:focus:ring-[#615FFF]
-                "
+                  dark:bg-gray-700 dark:text-gray-100 dark:border-gray-600 dark:focus:ring-[#615FFF]"
               >
                 <option value="">مرتب‌سازی</option>
                 <option value="newest">جدیدترین</option>
@@ -79,7 +78,7 @@ export default function Customers() {
             {filteredCustomers.map((item) => (
               <div
                 key={item.id}
-                className="flex items-center justify-between p-4 mb-3 bg-gradient-to-r from-indigo-50 to-purple-50 
+                className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 md:gap-0 p-4 mb-3 bg-gradient-to-r from-indigo-50 to-purple-50 
                   border border-indigo-100 rounded-xl shadow-sm hover:shadow-lg transition duration-300
                   dark:from-gray-700 dark:to-gray-800 dark:border-gray-700"
               >
@@ -97,7 +96,7 @@ export default function Customers() {
                   </div>
                 </div>
 
-                <button className="px-3 py-1 bg-[#615FFF] text-white text-sm rounded-lg hover:bg-indigo-600 transition dark:hover:bg-indigo-500">
+                <button className="self-start md:self-auto px-3 py-1 bg-[#615FFF] text-white text-sm rounded-lg hover:bg-indigo-600 transition dark:hover:bg-indigo-500">
                   جزئیات
                 </button>
               </div>

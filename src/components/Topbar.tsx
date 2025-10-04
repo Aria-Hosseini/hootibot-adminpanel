@@ -1,16 +1,14 @@
 import { useState } from "react";
-import {
-  FiUser,
-  FiLogOut,
-  FiChevronDown,
-  FiMenu,
-  FiSettings,
-  FiHome,
-} from "react-icons/fi";
+import { FiUser, FiLogOut, FiChevronDown, FiMenu, FiSettings, FiHome, FiBell, FiUsers } from "react-icons/fi";
+import { Link, useLocation } from "react-router-dom";
+import { MdOutlineSupportAgent } from "react-icons/md";
+import { RiRobot2Line } from "react-icons/ri";
+import { FaRegChartBar } from "react-icons/fa";
 
 export default function Topbar() {
   const [open, setOpen] = useState(false);
   const [mobileMenu, setMobileMenu] = useState(false);
+  const location = useLocation();
 
   return (
     <header
@@ -25,7 +23,7 @@ export default function Topbar() {
           <FiMenu />
         </button>
 
-        <span className="font-bold text-lg">پنل مدیریت ربات‌ها</span>
+        <span className="font-bold text-lg">پنل مدیریت</span>
       </div>
 
       <div className="relative hidden sm:block">
@@ -46,16 +44,14 @@ export default function Topbar() {
                        bg-white text-gray-700 dark:bg-gray-800 dark:text-gray-100"
           >
             <div className="px-4 py-3 border-b border-gray-200 dark:border-gray-700">
-              <p className="text-sm font-semibold">👤 مدیر سیستم</p>
+              <p className="text-sm font-semibold">مدیر سیستم</p>
               <p className="text-xs text-gray-500 dark:text-gray-400">
                 admin@example.com
               </p>
             </div>
 
             <button
-              className="flex items-center w-full gap-2 px-4 py-2 text-sm text-red-600 
-                         hover:bg-gray-100 dark:hover:bg-gray-700 transition"
-              onClick={() => alert("خروج زدی")}
+              className="cursor-pointer flex items-center w-full gap-2 px-4 py-2 text-sm text-red-600 hover:bg-gray-100 dark:hover:bg-gray-700 transition"
             >
               <FiLogOut /> خروج
             </button>
@@ -71,12 +67,11 @@ export default function Topbar() {
       )}
 
       <div
-        className={`fixed top-0 right-0 h-full w-64 bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-100 shadow-lg z-50 transform transition-transform duration-300 ${
-          mobileMenu ? "translate-x-0" : "translate-x-full"
-        }`}
+        className={`fixed top-0 right-0 h-full w-64 bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-100 shadow-lg z-50 transform transition-transform duration-300 ${mobileMenu ? "translate-x-0" : "translate-x-full"
+          }`}
       >
         <div className="flex items-center justify-between p-4 border-b border-gray-200 dark:border-gray-700">
-          <span className="font-bold text-lg">منوی کاربر</span>
+          <span className="font-bold text-lg">پنل مدیریت</span>
           <button
             onClick={() => setMobileMenu(false)}
             className="text-gray-500 hover:text-gray-700 dark:hover:text-gray-300"
@@ -86,35 +81,96 @@ export default function Topbar() {
         </div>
 
         <nav className="flex flex-col p-4 gap-2">
-          
-          <button
-            onClick={() => alert("خانه")}
-            className="flex items-center gap-3 px-3 py-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-800 transition"
-          >
-            <FiHome /> خانه
-          </button>
 
-          <button
-            onClick={() => alert("پروفایل")}
-            className="flex items-center gap-3 px-3 py-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-800 transition"
-          >
-            <FiUser /> پروفایل
-          </button>
+          <div className="px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 shadow-md bg-gray-50 dark:bg-gray-800 mb-4">
+            <div className="flex items-center gap-3">
+              <div className="bg-indigo-600 text-white rounded-full w-10 h-10 flex items-center justify-center">
+                <FiUser className="text-lg" />
+              </div>
+              <div>
+                <p className="text-sm font-semibold">مدیر سیستم</p>
+                <p className="text-xs text-gray-500 dark:text-gray-400">
+                  admin@example.com
+                </p>
+              </div>
+            </div>
+            <Link
+              to="/login"
+              className="flex items-center gap-2 mt-3 text-sm text-red-600 hover:text-red-700 transition"
+            >
+              <FiLogOut /> خروج
+            </Link>
+          </div>
 
-          <button
-            onClick={() => alert("تنظیمات")}
-            className="flex items-center gap-3 px-3 py-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-800 transition"
-          >
-            <FiSettings /> تنظیمات
-          </button>
+          <div className="flex flex-col gap-2 p-3 border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 rounded-2xl shadow-md">
+            <Link
+              to="/"
+              className={`flex items-center gap-3 px-3 py-2 rounded-md transition ${location.pathname === "/" ? "bg-indigo-700 shadow-md text-white" : "hover:bg-gray-100 dark:hover:bg-gray-800"
+                }`}
+            >
+              <FiHome />
+              داشبورد
+            </Link>
 
-          <button
-            onClick={() => alert("خروج")}
-            className="flex items-center gap-3 px-3 py-2 rounded-md text-red-600 hover:bg-gray-100 dark:hover:bg-gray-800 transition"
-          >
-            <FiLogOut /> خروج
-          </button>
+            <Link
+              to="/customers"
+              className={`flex items-center gap-3 px-3 py-2 rounded-md transition ${location.pathname === "/customers" ? "bg-indigo-700 shadow-md text-white" : "hover:bg-gray-100 dark:hover:bg-gray-800"
+                }`}
+            >
+              <FiUsers />
+              مشتریان
+            </Link>
+
+            <Link
+              to="/robots"
+              className={`flex items-center gap-3 px-3 py-2 rounded-md transition ${location.pathname === "/robots" ? "bg-indigo-700 shadow-md text-white" : "hover:bg-gray-100 dark:hover:bg-gray-800"
+                }`}
+            >
+              <RiRobot2Line />
+              ربات‌ها
+            </Link>
+
+            <Link
+              to="/stats"
+              className={`flex items-center gap-3 px-3 py-2 rounded-md transition ${location.pathname === "/stats" ? "bg-indigo-700 shadow-md text-white" : "hover:bg-gray-100 dark:hover:bg-gray-800"
+                }`}
+            >
+              <FaRegChartBar />
+              آمار
+            </Link>
+
+            <Link
+              to="/announcement"
+              className={`flex items-center gap-3 px-3 py-2 rounded-md transition ${location.pathname === "/announcement" ? "bg-indigo-700 shadow-md text-white" : "hover:bg-gray-100 dark:hover:bg-gray-800"
+                }`}
+            >
+              <FiBell />
+              اعلان‌ها
+            </Link>
+
+            <Link
+              to="/tickets"
+              className={`flex items-center gap-3 px-3 py-2 rounded-md transition ${location.pathname === "/tickets" ? "bg-indigo-700 shadow-md text-white" : "hover:bg-gray-100 dark:hover:bg-gray-800"
+                }`}
+            >
+              <MdOutlineSupportAgent />
+              تیکت‌ها
+            </Link>
+
+            <Link
+              to="/setting"
+              className={`flex items-center gap-3 px-3 py-2 rounded-md transition ${location.pathname === "/setting" ? "bg-indigo-700 shadow-md text-white" : "hover:bg-gray-100 dark:hover:bg-gray-800"
+                }`}
+            >
+              <FiSettings />
+              تنظیمات
+            </Link>
+          </div>
+
         </nav>
+        <div className="flex items-center justify-center mt-10">
+          <span className=" text-gray-800 text-sm">verson 1.0.0</span>
+        </div>
       </div>
     </header>
   );

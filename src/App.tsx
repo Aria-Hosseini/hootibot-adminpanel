@@ -1,6 +1,5 @@
 import { BrowserRouter as Router, Routes, Route , Navigate } from "react-router-dom";
 import Dashboard from "./pages/Dashboard";
-import Customers from "./pages/Customers";
 import Robots from "./pages/Robots";
 import Setting from "./pages/Setting";
 import Announcement from "./pages/Announcement";
@@ -11,6 +10,7 @@ import { ThemeProvider } from "./context/ThemeContext";
 import Tickets from "./pages/Tickets";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
+import Users from "./pages/Users";
 
 function App() {
   return (
@@ -21,7 +21,7 @@ function App() {
           <Topbar />
           <Routes>
             <Route path="/" element={<Dashboard />}/>
-            <Route path="/customers"  element={<Customers />} />
+            <Route path="/users"  element={<Users />} />
             <Route path="/robots"  element={<Robots />} />
             <Route path="/setting" element={<Setting />} />
             <Route path="/announcement"  element={<Announcement />} />

@@ -17,7 +17,7 @@ export default function Sidebar() {
 
   const menuItems: MenuItem[] = [
     { icon: <FiHome />, label: "داشبورد", path: "/" },
-    { icon: <FiUsers />, label: "کاربران", path: "/customers" },
+    { icon: <FiUsers />, label: "کاربران", path: "/users" },
     { icon: <RiRobot2Line />, label: "ربات‌ها", path: "/robots" },
     { icon: <FaRegChartBar />, label: "آمار", path: "/stats" },
     { icon: <MdOutlineSupportAgent />, label: "تیکت ها", path: "/tickets" },

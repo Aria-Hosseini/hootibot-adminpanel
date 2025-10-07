@@ -113,8 +113,8 @@ export default function Topbar() {
             </Link>
 
             <Link
-              to="/customers"
-              className={`flex items-center gap-3 px-3 py-2 rounded-md transition ${location.pathname === "/customers" ? "bg-indigo-700 shadow-md text-white" : "hover:bg-gray-100 dark:hover:bg-gray-800"
+              to="/users"
+              className={`flex items-center gap-3 px-3 py-2 rounded-md transition ${location.pathname === "/users" ? "bg-indigo-700 shadow-md text-white" : "hover:bg-gray-100 dark:hover:bg-gray-800"
                 }`}
             >
               <FiUsers />
@@ -169,7 +169,7 @@ export default function Topbar() {
 
         </nav>
         <div className="flex items-center justify-center mt-10">
-          <span className=" text-gray-800 text-sm">verson 1.0.0</span>
+          <span className=" text-gray-800 text-sm dark:text-gray-50">verson 1.0.0</span>
         </div>
       </div>
     </header>

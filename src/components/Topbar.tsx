@@ -126,7 +126,7 @@ export default function Topbar() {
                 }`}
             >
               <FiUsers />
-              مشتریان
+              کاربران
             </Link>
 
             <Link

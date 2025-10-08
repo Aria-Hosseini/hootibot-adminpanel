@@ -1,4 +1,9 @@
-import { BrowserRouter as Router, Routes, Route , Navigate } from "react-router-dom";
+import {
+  BrowserRouter as Router,
+  Routes,
+  Route,
+  useLocation,
+} from "react-router-dom";
 import Dashboard from "./pages/Dashboard";
 import Robots from "./pages/Robots";
 import Setting from "./pages/Setting";
@@ -14,33 +19,39 @@ import Users from "./pages/Users";
 import AdminInfo from "./pages/AdminInfo";
 import Sessions from "./pages/Sessions";
 
-function App() {
+function AppContent() {
+  const location = useLocation();
+  const hideTopbarRoutes = ["/login", "/register"];
+  const shouldShowTopbar = !hideTopbarRoutes.includes(location.pathname);
+
   return (
     <>
-      <ThemeProvider>
-        <Router>
-          <ProgressBar />
-          <Topbar />
-          <Routes>
-            <Route path="/" element={<Dashboard />}/>
-            <Route path="/users"  element={<Users />} />
-            <Route path="/robots"  element={<Robots />} />
-            <Route path="/setting" element={<Setting />} />
-            <Route path="/announcement"  element={<Announcement />} />
-            <Route path="/stats"  element={<Stats />} />
-            <Route path="/tickets"  element={<Tickets />} />
-            <Route path="/login"  element={<Login />}/>
-            <Route path="/register"  element={  <Navigate  replace to="/register/real" />  } />
-            <Route path="/register/real" element={<Register type="real" />} />
-            <Route path="/register/legal" element={<Register type="legal" />} />
-            <Route path="/admin-info" element={<AdminInfo/>} />
-            <Route path="/sessions" element={<Sessions/>} />
-
-
-          </Routes>
-        </Router>
-      </ThemeProvider>
+      <ProgressBar />
+      {shouldShowTopbar && <Topbar />}
+      <Routes>
+        <Route path="/" element={<Dashboard />} />
+        <Route path="/users" element={<Users />} />
+        <Route path="/robots" element={<Robots />} />
+        <Route path="/setting" element={<Setting />} />
+        <Route path="/announcement" element={<Announcement />} />
+        <Route path="/stats" element={<Stats />} />
+        <Route path="/tickets" element={<Tickets />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/admin-info" element={<AdminInfo />} />
+        <Route path="/sessions" element={<Sessions />} />
+      </Routes>
     </>
+  );
+}
+
+function App() {
+  return (
+    <ThemeProvider>
+      <Router>
+        <AppContent />
+      </Router>
+    </ThemeProvider>
   );
 }
 

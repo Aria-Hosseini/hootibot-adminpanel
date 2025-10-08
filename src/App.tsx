@@ -11,6 +11,8 @@ import Tickets from "./pages/Tickets";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Users from "./pages/Users";
+import AdminInfo from "./pages/AdminInfo";
+import Sessions from "./pages/Sessions";
 
 function App() {
   return (
@@ -31,6 +33,10 @@ function App() {
             <Route path="/register"  element={  <Navigate  replace to="/register/real" />  } />
             <Route path="/register/real" element={<Register type="real" />} />
             <Route path="/register/legal" element={<Register type="legal" />} />
+            <Route path="/admin-info" element={<AdminInfo/>} />
+            <Route path="/sessions" element={<Sessions/>} />
+
+
           </Routes>
         </Router>
       </ThemeProvider>

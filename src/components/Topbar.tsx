@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { FiUser, FiLogOut, FiChevronDown, FiMenu, FiSettings, FiHome, FiBell, FiUsers } from "react-icons/fi";
 import { Link, useLocation } from "react-router-dom";
-import { MdOutlineSupportAgent } from "react-icons/md";
+import { MdOutlineSecurity, MdOutlineSupportAgent } from "react-icons/md";
 import { RiRobot2Line } from "react-icons/ri";
 import { FaRegChartBar } from "react-icons/fa";
 
@@ -22,8 +22,9 @@ export default function Topbar() {
         >
           <FiMenu />
         </button>
-
+        <Link to={"/"}>
         <span className="font-bold text-lg">پنل مدیریت</span>
+        </Link>
       </div>
 
       <div className="relative hidden sm:block">
@@ -32,7 +33,7 @@ export default function Topbar() {
           className="flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 px-3 py-2 rounded-lg transition"
         >
           <FiUser className="text-lg" />
-          <span className="text-sm font-medium">مدیر</span>
+          <span className="text-sm font-medium">ادمین</span>
           <FiChevronDown
             className={`transition-transform ${open ? "rotate-180" : ""}`}
           />
@@ -43,12 +44,14 @@ export default function Topbar() {
             className="absolute left-0 mt-2 w-56 rounded-lg shadow-lg overflow-hidden z-50
                        bg-white text-gray-700 dark:bg-gray-800 dark:text-gray-100"
           >
+            <Link to={"/admin-info"}>
             <div className="px-4 py-3 border-b border-gray-200 dark:border-gray-700">
               <p className="text-sm font-semibold">مدیر سیستم</p>
               <p className="text-xs text-gray-500 dark:text-gray-400">
                 admin@example.com
               </p>
             </div>
+            </Link>
 
             <button
               className="cursor-pointer flex items-center w-full gap-2 px-4 py-2 text-sm text-red-600 hover:bg-gray-100 dark:hover:bg-gray-700 transition"
@@ -82,8 +85,11 @@ export default function Topbar() {
 
         <nav className="flex flex-col p-4 gap-2">
 
-          <div className="px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 shadow-md bg-gray-50 dark:bg-gray-800 mb-4">
+          
+        <div className="px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 shadow-md bg-gray-50 dark:bg-gray-800 mb-4">
+          <Link to={"/admin-info"}>
             <div className="flex items-center gap-3">
+
               <div className="bg-indigo-600 text-white rounded-full w-10 h-10 flex items-center justify-center">
                 <FiUser className="text-lg" />
               </div>
@@ -94,6 +100,8 @@ export default function Topbar() {
                 </p>
               </div>
             </div>
+            </Link>
+
             <Link
               to="/login"
               className="flex items-center gap-2 mt-3 text-sm text-red-600 hover:text-red-700 transition"
@@ -155,6 +163,15 @@ export default function Topbar() {
             >
               <MdOutlineSupportAgent />
               تیکت‌ها
+            </Link>
+
+            <Link
+              to="/sessions"
+              className={`flex items-center gap-3 px-3 py-2 rounded-md transition ${location.pathname === "/sessions" ? "bg-indigo-700 shadow-md text-white" : "hover:bg-gray-100 dark:hover:bg-gray-800"
+                }`}
+            >
+              <MdOutlineSecurity />
+              نشست ها
             </Link>
 
             <Link

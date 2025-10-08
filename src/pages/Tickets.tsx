@@ -54,9 +54,9 @@ export default function Tickets() {
   ];
 
   const statusStyles = {
-    open: "bg-green-100 text-green-600",
-    answered: "bg-yellow-100 text-yellow-600",
-    closed: "bg-red-100 text-red-600",
+    open: "bg-green-100 text-green-600 shadow-lg",
+    answered: "bg-yellow-100 text-yellow-600 shadow-lg",
+    closed: "bg-red-100 text-red-600 shadow-lg",
   };
 
   const [tickets, setTickets] = useState<Ticket[]>(initialTickets);
@@ -123,9 +123,10 @@ export default function Tickets() {
           {tickets.map((ticket) => (
             <div
               key={ticket.id}
-              className="bg-indigo-500 dark:from-gray-800 dark:to-gray-700 inset-shadow-black-700 rounded-2xl p-6">
+              className="bg-gradient-to-r from-indigo-50 to-purple-50 
+                  border border-indigo-100 rounded-xl shadow-sm dark:from-gray-700 dark:to-gray-800 dark:border-gray-700 p-6">
               <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-4 gap-2">
-                <h3 className="text-xl font-bold text-amber-50 dark:text-gray-100">
+                <h3 className="text-xl font-bold text-gray-800 dark:text-gray-100">
                 {ticket.subject}
                 </h3>
               <span
@@ -138,7 +139,7 @@ export default function Tickets() {
               </span>
             </div>
 
-        <p className="text-amber-100 dark:text-gray-200 mb-3 font-bold">
+        <p className="text-gray-700 dark:text-gray-200 mb-3 font-bold">
           {ticket.messages[0].text}
         </p>
 
@@ -149,7 +150,7 @@ export default function Tickets() {
 
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto">
           <select
-              className="w-full sm:w-auto px-3 py-2 rounded-xl border border-gray-500 dark:border-gray-600 bg-indigo-300 dark:bg-gray-700 text-gray-800 dark:text-gray-100 text-sm"
+              className="w-full sm:w-auto px-3 py-2 rounded-xl border border-gray-500 dark:border-gray-600 bg-indigo-50 dark:bg-gray-700 text-gray-800 dark:text-gray-100 text-sm"
               value={ticket.status}
               onChange={(e) =>
               handleStatusChange(
@@ -164,7 +165,7 @@ export default function Tickets() {
         </select>
 
         <button
-          className="w-full sm:w-auto px-4 py-2 rounded-xl bg-indigo-600 text-white font-semibold hover:bg-indigo-700 transition"
+          className="w-full sm:w-auto cursor-pointer px-4 py-2 rounded-xl bg-indigo-600 text-white font-semibold hover:bg-indigo-700 transition"
           onClick={() => openModal(ticket)}>
         مشاهده
       </button>

@@ -179,13 +179,13 @@ export default function Robots() {
                 <div className="flex gap-2 self-start md:self-auto">
                   <button
                     onClick={() => setSelectedBot(item)}
-                    className="px-3 py-1 bg-[#615FFF] text-white text-sm rounded-lg hover:bg-indigo-600 transition"
+                    className="px-3 py-1 bg-[#615FFF] text-white text-sm rounded-lg hover:bg-indigo-600 transition cursor-pointer"
                   >
                     جزئیات
                   </button>
                   <button
                     onClick={() => handleDeleteBot(item.id)}
-                    className="px-3 py-1 bg-red-600 text-white text-sm rounded-lg hover:bg-red-700 transition flex items-center gap-1"
+                    className="px-3 py-1 bg-red-600 text-white text-sm cursor-pointer rounded-lg hover:bg-red-700 transition flex items-center gap-1"
                   >
                      حذف
                   </button>

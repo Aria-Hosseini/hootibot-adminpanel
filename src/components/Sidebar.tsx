@@ -4,6 +4,7 @@ import { RiRobot2Line } from "react-icons/ri";
 import { Link, useLocation } from "react-router-dom";
 import { FaRegChartBar } from "react-icons/fa";
 import { MdOutlineSupportAgent } from "react-icons/md";
+import { MdOutlineSecurity } from "react-icons/md";
 
 export default function Sidebar() {
   const [isOpen, setIsOpen] = useState(true);
@@ -21,6 +22,7 @@ export default function Sidebar() {
     { icon: <RiRobot2Line />, label: "ربات‌ها", path: "/robots" },
     { icon: <FaRegChartBar />, label: "آمار", path: "/stats" },
     { icon: <MdOutlineSupportAgent />, label: "تیکت ها", path: "/tickets" },
+    { icon: <MdOutlineSecurity />, label: "نشست", path: "/sessions" },
     { icon: <FiSettings />, label: "تنظیمات", path: "/setting" },
     { icon: <FiBell />, label: "اعلان‌ها", path: "/announcement" },
   ];

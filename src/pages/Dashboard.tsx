@@ -130,7 +130,7 @@ export default function Dashboard() {
 
                 <div className="mt-5">
                   <Link
-                    to="/customers"
+                    to="/users"
                     className="bg-indigo-500 hover:bg-indigo-600 text-white text-sm font-vazir py-2 px-4 rounded-lg text-center transition"
                   >
                     مشاهده همه مشتریان

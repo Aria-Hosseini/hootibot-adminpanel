@@ -23,8 +23,8 @@ export default function Sidebar() {
     { icon: <FaRegChartBar />, label: "آمار", path: "/stats" },
     { icon: <MdOutlineSupportAgent />, label: "تیکت ها", path: "/tickets" },
     { icon: <MdOutlineSecurity />, label: "نشست", path: "/sessions" },
-    { icon: <FiSettings />, label: "تنظیمات", path: "/setting" },
     { icon: <FiBell />, label: "اعلان‌ها", path: "/announcement" },
+    { icon: <FiSettings />, label: "تنظیمات", path: "/setting" }
   ];
 
   return (

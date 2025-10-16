@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import Sidebar from "../components/Sidebar";
 
 export default function Announcement() {
@@ -9,6 +9,8 @@ export default function Announcement() {
       date: "1404/07/22",
       time: "12:00",
       read: false,
+      message:
+        "این یک متن طولانی برای اعلان شماره ۱ است که باید فقط بیست کلمه اولش نمایش داده شود و بقیه متن در مودال قابل مشاهده باشد.",
     },
     {
       id: 2,
@@ -16,6 +18,8 @@ export default function Announcement() {
       date: "1404/07/21",
       time: "15:30",
       read: false,
+      message:
+        "این متن طولانی برای اعلان شماره ۲ است تا نمونه‌ای از متن‌های طولانی نمایش داده شود و با مودال کامل شود.",
     },
     {
       id: 3,
@@ -23,6 +27,8 @@ export default function Announcement() {
       date: "1404/07/20",
       time: "09:45",
       read: false,
+      message:
+        "متن کامل اعلان شماره ۳ اینجا قرار می‌گیرد. فقط بیست کلمه اول نمایش داده می‌شود و با دکمه مشاهده همه کامل می‌شود.",
     },
     {
       id: 4,
@@ -30,101 +36,14 @@ export default function Announcement() {
       date: "1404/07/19",
       time: "18:20",
       read: false,
+      message:
+        "متن کامل اعلان شماره ۴ اینجا قرار دارد. برای مشاهده کل متن باید دکمه مشاهده همه زده شود.",
     },
   ]);
 
-  
-  /*
-  useEffect(() => {
-    const fetchAnnouncements = async () => {
-      try {
-        const response = await fetch("api address", {
-          method: "GET",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${localStorage.getItem("token")}`, // درصورت نیاز
-          },
-        });
-        if (!response.ok) throw new Error("خطا در دریافت اعلانات");
-        const data = await response.json();
-        setAnnouncements(data); // فرض کن API آرایه‌ای از اعلان‌ها برمی‌گردونه
-      } catch (error) {
-        console.error("خطا در دریافت داده‌ها:", error);
-      }
-    };
-
-    fetchAnnouncements();
-  }, []);
-  */
-
-  /*
-  const handleRead = async (id: number) => {
-    try {
-      await fetch(`api address`, {
-        method: "PATCH",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${localStorage.getItem("token")}`,
-        },
-      });
-      setAnnouncements((prev) =>
-        prev.map((item) =>
-          item.id === id ? { ...item, read: true } : item
-        )
-      );
-    } catch (error) {
-      console.error("خطا در خواندن اعلان:", error);
-    }
-  };
-  */
-
-  /*
-  const handleDelete = async (id: number) => {
-    try {
-      await fetch(`api address`, {
-        method: "DELETE",
-        headers: {
-          Authorization: `Bearer ${localStorage.getItem("token")}`,
-        },
-      });
-      setAnnouncements((prev) => prev.filter((item) => item.id !== id));
-    } catch (error) {
-      console.error("خطا در حذف اعلان:", error);
-    }
-  };
-  */
-
-  /*
-  const handleReadAll = async () => {
-    try {
-      await fetch(`api address`, {
-        method: "PATCH",
-        headers: {
-          Authorization: `Bearer ${localStorage.getItem("token")}`,
-        },
-      });
-      setAnnouncements((prev) => prev.map((item) => ({ ...item, read: true })));
-    } catch (error) {
-      console.error("خطا در خواندن همه اعلان‌ها:", error);
-    }
-  };
-  */
-
-  /*
-  const handleDeleteAll = async () => {
-    try {
-      await fetch(`api address`, {
-        method: "DELETE",
-        headers: {
-          Authorization: `Bearer ${localStorage.getItem("token")}`,
-        },
-      });
-      setAnnouncements([]);
-    } catch (error) {
-      console.error("خطا در حذف همه اعلان‌ها:", error);
-    }
-  };
-  */
+  const [modalData, setModalData] = useState<null | (typeof announcements)[0]>(
+    null
+  );
 
   const handleRead = (id: number) => {
     setAnnouncements((prev) =>
@@ -140,8 +59,17 @@ export default function Announcement() {
     setAnnouncements((prev) => prev.map((item) => ({ ...item, read: true })));
   };
 
-  const handleDeleteAll = () => {
-    setAnnouncements([]);
+  const openModal = (announcement: (typeof announcements)[0]) => {
+    setModalData(announcement);
+  };
+
+  const closeModal = () => {
+    setModalData(null);
+  };
+
+  const getPreviewText = (text: string) => {
+    const words = text.split(" ");
+    return words.slice(0, 10).join(" ") + (words.length > 10 ? "..." : "");
   };
 
   return (
@@ -164,12 +92,6 @@ export default function Announcement() {
               className="px-3 py-1.5 md:px-4 md:py-2 cursor-pointer bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs md:text-sm transition"
             >
               خواندن همه
-            </button>
-            <button
-              onClick={handleDeleteAll}
-              className="px-3 py-1.5 md:px-4 md:py-2 cursor-pointer bg-red-600 hover:bg-red-700 text-white rounded-lg text-xs md:text-sm transition"
-            >
-              حذف همه
             </button>
           </div>
 
@@ -198,9 +120,19 @@ export default function Announcement() {
                   <div className="dark:text-gray-300 text-gray-800 text-xs md:text-sm">
                     {item.time}
                   </div>
+                  <div className="dark:text-gray-400 text-gray-700 text-xs md:text-sm mt-2 md:mt-0">
+                    {getPreviewText(item.message)}
+                  </div>
                 </div>
 
-                <div className="flex gap-2">
+                <div className="flex gap-2 mt-2 md:mt-0">
+                  <button
+                    onClick={() => openModal(item)}
+                    className="px-2.5 py-1 md:px-3 md:py-1 bg-green-600 text-white text-xs md:text-sm rounded-lg hover:bg-green-600/50 transition cursor-pointer"
+                  >
+                    مشاهده کامل
+                  </button>
+
                   <button
                     onClick={() => handleRead(item.id)}
                     disabled={item.read}
@@ -222,6 +154,35 @@ export default function Announcement() {
                 </div>
               </div>
             ))
+          )}
+
+          {/* Modal */}
+          {modalData && (
+            <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
+              <div className="bg-white dark:bg-gray-800 rounded-lg p-6 w-11/12 md:w-1/2 max-h-[80vh] overflow-y-auto">
+                <h3 className="text-lg font-bold mb-3 dark:text-gray-50">
+                  {modalData.title}
+                </h3>
+                <p className="mb-4 dark:text-gray-200">{modalData.message}</p>
+                <div className="flex justify-end gap-2">
+                  <button
+                    onClick={closeModal}
+                    className="px-3 py-1.5 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition"
+                  >
+                    بستن
+                  </button>
+                  <button
+                    onClick={() => {
+                      handleDelete(modalData.id);
+                      closeModal();
+                    }}
+                    className="px-3 py-1.5 bg-red-600 text-white rounded-lg hover:bg-red-700 transition"
+                  >
+                    حذف اعلان
+                  </button>
+                </div>
+              </div>
+            </div>
           )}
         </main>
       </div>

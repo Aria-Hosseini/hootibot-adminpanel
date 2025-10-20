@@ -18,6 +18,8 @@ import Register from "./pages/Register";
 import Users from "./pages/Users";
 import AdminInfo from "./pages/AdminInfo";
 import Sessions from "./pages/Sessions";
+import NewBlog from "./pages/NewBlog";
+import BlogsList from "./pages/BlogsList";
 
 function AppContent() {
   const location = useLocation();
@@ -40,6 +42,8 @@ function AppContent() {
         <Route path="/register" element={<Register />} />
         <Route path="/admin-info" element={<AdminInfo />} />
         <Route path="/sessions" element={<Sessions />} />
+        <Route path="/blog/new-blog" element={<NewBlog />} />
+        <Route path="/blog/blogs-list" element={<BlogsList />} />
       </Routes>
     </>
   );

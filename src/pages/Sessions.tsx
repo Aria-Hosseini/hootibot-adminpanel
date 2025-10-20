@@ -8,7 +8,6 @@ interface Session {
   loginTime: string;
 }
 
-// سوییچ برای فعال‌سازی API واقعی
 const USE_API = false;
 
 export default function Sessions() {
@@ -45,7 +44,6 @@ export default function Sessions() {
           setLoading(false);
         })
         .catch(() => {
-          // fallback در صورت خطا
           setSessions(mockSessions);
           setLoading(false);
         });

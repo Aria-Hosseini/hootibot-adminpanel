@@ -18,6 +18,7 @@ export default function Tickets() {
     messages: Message[];
   };
 
+
   const initialTickets: Ticket[] = [
     {
       id: 1,
@@ -108,12 +109,12 @@ export default function Tickets() {
       status: "answered",
     };
 
-    setTickets((prev) =>
-      prev.map((t) => (t.id === selectedTicket.id ? updatedTicket : t))
-    );
+    // setTickets((prev) =>
+    //   prev.map((t) => (t.id === selectedTicket.id ? updatedTicket : t))
+    // );
 
-    setSelectedTicket(updatedTicket);
-    setReplyText("");
+    // setSelectedTicket(updatedTicket : );
+    // setReplyText("");
   };
 
   const handleStatusChange = (

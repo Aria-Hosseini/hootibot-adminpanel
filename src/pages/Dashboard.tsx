@@ -1,3 +1,4 @@
+import { FaBell, FaMoneyBillWave, FaRobot, FaUsers } from "react-icons/fa";
 import RegistrationChart from "../components/charts/RegistrationChart";
 import Sidebar from "../components/Sidebar";
 import { FiUser } from "react-icons/fi";
@@ -30,34 +31,54 @@ export default function Dashboard() {
         </h1>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-md p-5 flex flex-col items-start">
-            <span className="text-gray-500 dark:text-gray-400 text-sm">
-              مشتریان
-            </span>
-            <span className="text-2xl font-bold text-[#7c3aed]">1,245</span>
+          <div className="bg-white dark:bg-gray-800 rounded-2xl hover:shadow-xl transition-all p-5 flex flex-col sm:flex-row items-center sm:items-start justify-between gap-4">
+            <div className="flex items-center justify-center bg-purple-100 dark:bg-purple-900/40 w-14 h-14 rounded-2xl text-[#7c3aed] text-2xl shadow-inner">
+              <FaUsers />
+            </div>
+            <div className="flex flex-col items-start">
+              <span className="text-gray-500 dark:text-gray-400 text-sm">
+                مشتریان
+              </span>
+              <span className="text-2xl font-bold text-[#7c3aed]">1,245</span>
+            </div>
           </div>
 
-          <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-md p-5 flex flex-col items-start">
-            <span className="text-gray-500 dark:text-gray-400 text-sm">
-              ربات های فعال
-            </span>
-            <span className="text-2xl font-bold text-[#06b6d4]">320</span>
+          <div className="bg-white dark:bg-gray-800 rounded-2xl hover:shadow-xl transition-all p-5 flex flex-col sm:flex-row items-center sm:items-start justify-between gap-4">
+            <div className="flex items-center justify-center bg-cyan-100 dark:bg-cyan-900/40 w-14 h-14 rounded-2xl text-[#06b6d4] text-2xl shadow-inner">
+              <FaRobot />
+            </div>
+            <div className="flex flex-col items-start">
+              <span className="text-gray-500 dark:text-gray-400 text-sm">
+                ربات‌های فعال
+              </span>
+              <span className="text-2xl font-bold text-[#06b6d4]">320</span>
+            </div>
           </div>
 
-          <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-md p-5 flex flex-col items-start">
-            <span className="text-gray-500 dark:text-gray-400 text-sm">
-              درآمد
-            </span>
-            <span className="text-2xl font-bold text-green-500">
-              45,800,000 تومان
-            </span>
+          <div className="bg-white dark:bg-gray-800 rounded-2xl hover:shadow-xl transition-all p-5 flex flex-col sm:flex-row items-center sm:items-start justify-between gap-4">
+            <div className="flex items-center justify-center bg-green-100 dark:bg-green-900/40 w-14 h-14 rounded-2xl text-green-500 text-2xl shadow-inner">
+              <FaMoneyBillWave />
+            </div>
+            <div className="flex flex-col items-start">
+              <span className="text-gray-500 dark:text-gray-400 text-sm">
+                درآمد
+              </span>
+              <span className="text-2xl font-bold text-green-500">
+                45,800,000 تومان
+              </span>
+            </div>
           </div>
 
-          <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-md p-5 flex flex-col items-start">
-            <span className="text-gray-500 dark:text-gray-400 text-sm">
-              اعلان‌ها
-            </span>
-            <span className="text-2xl font-bold text-red-500">12</span>
+          <div className="bg-white dark:bg-gray-800 rounded-2xl hover:shadow-xl transition-all p-5 flex flex-col sm:flex-row items-center sm:items-start justify-between gap-4">
+            <div className="flex items-center justify-center bg-red-100 dark:bg-red-900/40 w-14 h-14 rounded-2xl text-red-500 text-2xl shadow-inner relative">
+              <FaBell />
+            </div>
+            <div className="flex flex-col items-start">
+              <span className="text-gray-500 dark:text-gray-400 text-sm">
+                اعلان‌ها
+              </span>
+              <span className="text-2xl font-bold text-red-500">12</span>
+            </div>
           </div>
         </div>
 
@@ -94,7 +115,7 @@ export default function Dashboard() {
         </div>
 
         <div className="mt-10 flex justify-center">
-          <div className="flex flex-col-reverse lg:flex-row-reverse gap-6 bg-white dark:bg-gray-900 rounded-2xl shadow-md p-6 w-full max-w-7xl h-auto lg:h-[600px]">
+          <div className="flex flex-col-reverse lg:flex-row-reverse gap-6 bg-white dark:bg-gray-800 rounded-2xl shadow-md p-6 w-full max-w-7xl h-auto lg:h-[600px]">
             <div className="w-full lg:flex-1 h-[300px] lg:h-full flex items-center justify-center">
               <RegistrationChart />
             </div>

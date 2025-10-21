@@ -1,14 +1,30 @@
 import { useState } from "react";
-import { FiUser, FiLogOut, FiChevronDown, FiMenu, FiSettings, FiHome, FiBell, FiUsers } from "react-icons/fi";
+import {
+  FiUser,
+  FiLogOut,
+  FiChevronDown,
+  FiMenu,
+  FiSettings,
+  FiHome,
+  FiBell,
+  FiUsers,
+  FiChevronUp,
+} from "react-icons/fi";
 import { Link, useLocation } from "react-router-dom";
 import { MdOutlineSecurity, MdOutlineSupportAgent } from "react-icons/md";
 import { RiRobot2Line } from "react-icons/ri";
-import { FaRegChartBar } from "react-icons/fa";
+import { FaRegChartBar, FaRegNewspaper } from "react-icons/fa";
 
 export default function Topbar() {
   const [open, setOpen] = useState(false);
   const [mobileMenu, setMobileMenu] = useState(false);
   const location = useLocation();
+
+  const [isArticlesOpen, setIsArticlesOpen] = useState(false);
+
+  const toggleArticles = () => setIsArticlesOpen(!isArticlesOpen);
+
+  const isActive = (path: string) => location.pathname === path;
 
   return (
     <header
@@ -23,7 +39,7 @@ export default function Topbar() {
           <FiMenu />
         </button>
         <Link to={"/"}>
-        <span className="font-bold text-lg">پنل مدیریت</span>
+          <span className="font-bold text-lg">پنل مدیریت</span>
         </Link>
       </div>
 
@@ -45,17 +61,15 @@ export default function Topbar() {
                        bg-white text-gray-700 dark:bg-gray-800 dark:text-gray-100"
           >
             <Link to={"/admin-info"}>
-            <div className="px-4 py-3 border-b border-gray-200 dark:border-gray-700">
-              <p className="text-sm font-semibold">مدیر سیستم</p>
-              <p className="text-xs text-gray-500 dark:text-gray-400">
-                admin@example.com
-              </p>
-            </div>
+              <div className="px-4 py-3 border-b border-gray-200 dark:border-gray-700">
+                <p className="text-sm font-semibold">مدیر سیستم</p>
+                <p className="text-xs text-gray-500 dark:text-gray-400">
+                  admin@example.com
+                </p>
+              </div>
             </Link>
 
-            <button
-              className="cursor-pointer flex items-center w-full gap-2 px-4 py-2 text-sm text-red-600 hover:bg-gray-100 dark:hover:bg-gray-700 transition"
-            >
+            <button className="cursor-pointer flex items-center w-full gap-2 px-4 py-2 text-sm text-red-600 hover:bg-gray-100 dark:hover:bg-gray-700 transition">
               <FiLogOut /> خروج
             </button>
           </div>
@@ -70,8 +84,9 @@ export default function Topbar() {
       )}
 
       <div
-        className={`fixed top-0 right-0 h-full w-64 bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-100 shadow-lg z-50 transform transition-transform duration-300 ${mobileMenu ? "translate-x-0" : "translate-x-full"
-          }`}
+        className={`fixed top-0 right-0 h-full w-64 bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-100 shadow-lg z-50 transform transition-transform duration-300 ${
+          mobileMenu ? "translate-x-0" : "translate-x-full"
+        }`}
       >
         <div className="flex items-center justify-between p-4 border-b border-gray-200 dark:border-gray-700">
           <span className="font-bold text-lg">پنل مدیریت</span>
@@ -84,22 +99,19 @@ export default function Topbar() {
         </div>
 
         <nav className="flex flex-col p-4 gap-2">
-
-          
-        <div className="px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 shadow-md bg-gray-50 dark:bg-gray-800 mb-4">
-          <Link to={"/admin-info"}>
-            <div className="flex items-center gap-3">
-
-              <div className="bg-indigo-600 text-white rounded-full w-10 h-10 flex items-center justify-center">
-                <FiUser className="text-lg" />
+          <div className="px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 shadow-md bg-gray-50 dark:bg-gray-800 mb-4">
+            <Link to={"/admin-info"}>
+              <div className="flex items-center gap-3">
+                <div className="bg-indigo-600 text-white rounded-full w-10 h-10 flex items-center justify-center">
+                  <FiUser className="text-lg" />
+                </div>
+                <div>
+                  <p className="text-sm font-semibold">مدیر سیستم</p>
+                  <p className="text-xs text-gray-500 dark:text-gray-400">
+                    admin@example.com
+                  </p>
+                </div>
               </div>
-              <div>
-                <p className="text-sm font-semibold">مدیر سیستم</p>
-                <p className="text-xs text-gray-500 dark:text-gray-400">
-                  admin@example.com
-                </p>
-              </div>
-            </div>
             </Link>
 
             <Link
@@ -113,8 +125,11 @@ export default function Topbar() {
           <div className="flex flex-col gap-2 p-3 border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 rounded-2xl shadow-md">
             <Link
               to="/"
-              className={`flex items-center gap-3 px-3 py-2 rounded-md transition ${location.pathname === "/" ? "bg-indigo-700 shadow-md text-white" : "hover:bg-gray-100 dark:hover:bg-gray-800"
-                }`}
+              className={`flex items-center gap-3 px-3 py-2 rounded-md transition ${
+                location.pathname === "/"
+                  ? "bg-indigo-700 shadow-md text-white"
+                  : "hover:bg-gray-100 dark:hover:bg-gray-800"
+              }`}
             >
               <FiHome />
               داشبورد
@@ -122,8 +137,11 @@ export default function Topbar() {
 
             <Link
               to="/users"
-              className={`flex items-center gap-3 px-3 py-2 rounded-md transition ${location.pathname === "/users" ? "bg-indigo-700 shadow-md text-white" : "hover:bg-gray-100 dark:hover:bg-gray-800"
-                }`}
+              className={`flex items-center gap-3 px-3 py-2 rounded-md transition ${
+                location.pathname === "/users"
+                  ? "bg-indigo-700 shadow-md text-white"
+                  : "hover:bg-gray-100 dark:hover:bg-gray-800"
+              }`}
             >
               <FiUsers />
               کاربران
@@ -131,8 +149,11 @@ export default function Topbar() {
 
             <Link
               to="/robots"
-              className={`flex items-center gap-3 px-3 py-2 rounded-md transition ${location.pathname === "/robots" ? "bg-indigo-700 shadow-md text-white" : "hover:bg-gray-100 dark:hover:bg-gray-800"
-                }`}
+              className={`flex items-center gap-3 px-3 py-2 rounded-md transition ${
+                location.pathname === "/robots"
+                  ? "bg-indigo-700 shadow-md text-white"
+                  : "hover:bg-gray-100 dark:hover:bg-gray-800"
+              }`}
             >
               <RiRobot2Line />
               ربات‌ها
@@ -140,8 +161,11 @@ export default function Topbar() {
 
             <Link
               to="/stats"
-              className={`flex items-center gap-3 px-3 py-2 rounded-md transition ${location.pathname === "/stats" ? "bg-indigo-700 shadow-md text-white" : "hover:bg-gray-100 dark:hover:bg-gray-800"
-                }`}
+              className={`flex items-center gap-3 px-3 py-2 rounded-md transition ${
+                location.pathname === "/stats"
+                  ? "bg-indigo-700 shadow-md text-white"
+                  : "hover:bg-gray-100 dark:hover:bg-gray-800"
+              }`}
             >
               <FaRegChartBar />
               آمار
@@ -149,8 +173,11 @@ export default function Topbar() {
 
             <Link
               to="/announcement"
-              className={`flex items-center gap-3 px-3 py-2 rounded-md transition ${location.pathname === "/announcement" ? "bg-indigo-700 shadow-md text-white" : "hover:bg-gray-100 dark:hover:bg-gray-800"
-                }`}
+              className={`flex items-center gap-3 px-3 py-2 rounded-md transition ${
+                location.pathname === "/announcement"
+                  ? "bg-indigo-700 shadow-md text-white"
+                  : "hover:bg-gray-100 dark:hover:bg-gray-800"
+              }`}
             >
               <FiBell />
               اعلان‌ها
@@ -158,17 +185,63 @@ export default function Topbar() {
 
             <Link
               to="/tickets"
-              className={`flex items-center gap-3 px-3 py-2 rounded-md transition ${location.pathname === "/tickets" ? "bg-indigo-700 shadow-md text-white" : "hover:bg-gray-100 dark:hover:bg-gray-800"
-                }`}
+              className={`flex items-center gap-3 px-3 py-2 rounded-md transition ${
+                location.pathname === "/tickets"
+                  ? "bg-indigo-700 shadow-md text-white"
+                  : "hover:bg-gray-100 dark:hover:bg-gray-800"
+              }`}
             >
               <MdOutlineSupportAgent />
               تیکت‌ها
             </Link>
 
+            <div>
+              <button
+                onClick={toggleArticles}
+                className={`flex items-center justify-between w-full px-3 py-2 rounded-lg transition ${
+                  isArticlesOpen ? "bg-indigo-700 text-gray-50" : "hover:bg-gray-100 dark:hover:bg-gray-800"
+                }`}
+              >
+                <div className="flex items-center gap-3">
+                  <FaRegNewspaper />
+                  <span>مقالات</span>
+                </div>
+                {isArticlesOpen ? <FiChevronUp /> : <FiChevronDown />}
+              </button>
+
+              {isArticlesOpen && (
+                <div className=" mt-2 rounded-lg overflow-hidden">
+                  <Link
+                    to="/blog/new-blog"
+                    className={`block p-2 text-sm ${
+                      isActive("/blog/new-blog")
+                        ? "bg-indigo-700 text-gray-50"
+                        : "bg-gray-200 dark:bg-gray-700"
+                    }`}
+                  >
+                    افزودن مقاله
+                  </Link>
+                  <Link
+                    to="/blog/blogs-list"
+                    className={`block p-2 text-sm ${
+                      isActive("/blog/blogs-list")
+                        ? "bg-indigo-700 text-gray-50"
+                        : "bg-gray-200 dark:bg-gray-700"
+                    }`}
+                  >
+                    همه مقالات
+                  </Link>
+                </div>
+              )}
+            </div>
+
             <Link
               to="/sessions"
-              className={`flex items-center gap-3 px-3 py-2 rounded-md transition ${location.pathname === "/sessions" ? "bg-indigo-700 shadow-md text-white" : "hover:bg-gray-100 dark:hover:bg-gray-800"
-                }`}
+              className={`flex items-center gap-3 px-3 py-2 rounded-md transition ${
+                location.pathname === "/sessions"
+                  ? "bg-indigo-700 shadow-md text-white"
+                  : "hover:bg-gray-100 dark:hover:bg-gray-800"
+              }`}
             >
               <MdOutlineSecurity />
               نشست ها
@@ -176,17 +249,21 @@ export default function Topbar() {
 
             <Link
               to="/setting"
-              className={`flex items-center gap-3 px-3 py-2 rounded-md transition ${location.pathname === "/setting" ? "bg-indigo-700 shadow-md text-white" : "hover:bg-gray-100 dark:hover:bg-gray-800"
-                }`}
+              className={`flex items-center gap-3 px-3 py-2 rounded-md transition ${
+                location.pathname === "/setting"
+                  ? "bg-indigo-700 shadow-md text-white"
+                  : "hover:bg-gray-100 dark:hover:bg-gray-800"
+              }`}
             >
               <FiSettings />
               تنظیمات
             </Link>
           </div>
-
         </nav>
         <div className="flex items-center justify-center mt-10">
-          <span className=" text-gray-800 text-sm dark:text-gray-50">verson 1.0.0</span>
+          <span className=" text-gray-800 text-sm dark:text-gray-50">
+            verson 1.0.0
+          </span>
         </div>
       </div>
     </header>

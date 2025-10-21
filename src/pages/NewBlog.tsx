@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useState, useContext } from "react";
 import Sidebar from "../components/Sidebar";
 import TextEditor from "../components/TextEditor";
 import { useNavigate, useLocation } from "react-router-dom";
+import { ArticleContext } from "../context/ArticleContext";
 
 export default function NewBlog() {
   const navigate = useNavigate();
@@ -21,6 +22,11 @@ export default function NewBlog() {
   const [focusKeyword, setFocusKeyword] = useState(
     articleToEdit?.focusKeyword || ""
   );
+  const [coverImage, setCoverImage] = useState<string | null>(
+    articleToEdit?.coverImage || null
+  );
+
+  const { addArticle, updateArticle } = useContext(ArticleContext);
 
   const categoryOptions = ["متفرقه", "هوش مصنوعی", "چت بات", "آموزش"];
 
@@ -38,6 +44,7 @@ export default function NewBlog() {
 
   const removeTag = (tag: string) => setTags(tags.filter((t) => t !== tag));
 
+  // 🟢 بررسی اینکه همه فیلدها پر شدن
   const allFieldsFilled =
     title &&
     content &&
@@ -46,9 +53,10 @@ export default function NewBlog() {
     author &&
     seoTitle &&
     metaDescription &&
-    focusKeyword;
+    focusKeyword &&
+    coverImage; // کاور هم اضافه شد
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     const articleData = {
       id: articleToEdit?.id || Date.now(),
       title,
@@ -59,13 +67,38 @@ export default function NewBlog() {
       seoTitle,
       metaDescription,
       focusKeyword,
+      coverImage,
       date: new Date().toLocaleDateString("fa-IR"),
     };
 
-    console.log(articleData);
+    try {
+      await fetch("api address", {
+        method: articleToEdit ? "PUT" : "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(articleData),
+      });
 
-    alert(articleToEdit ? "✅ مقاله بروزرسانی شد!" : "✅ مقاله منتشر شد!");
-    navigate("/blog/blogs-list", { state: { newArticle: articleData } });
+      if (articleToEdit) updateArticle(articleData);
+      else addArticle(articleData);
+
+      alert(articleToEdit ? "✅ مقاله بروزرسانی شد!" : "✅ مقاله منتشر شد!");
+      navigate("/blog/blogs-list");
+    } catch (err) {
+      console.error(err);
+      alert("❌ مشکلی در ارسال مقاله پیش آمد!");
+    }
+  };
+
+  // 🟣 تابع آپلود تصویر کاور
+  const handleCoverChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setCoverImage(reader.result as string);
+      };
+      reader.readAsDataURL(file);
+    }
   };
 
   return (
@@ -102,7 +135,9 @@ export default function NewBlog() {
         <div className="flex flex-col lg:flex-row gap-6">
           <div className="flex-1 space-y-6">
             <div>
-              <label className="block mb-2 text-sm font-semibold">عنوان مقاله</label>
+              <label className="block mb-2 text-sm font-semibold">
+                عنوان مقاله
+              </label>
               <input
                 type="text"
                 value={title}
@@ -112,8 +147,32 @@ export default function NewBlog() {
               />
             </div>
 
+            {/* 🟣 آپلود کاور مقاله */}
             <div>
-              <label className="block mb-2 text-sm font-semibold">متن مقاله</label>
+              <label className="block mb-2 text-sm font-semibold">
+                تصویر کاور مقاله
+              </label>
+              <input
+                type="file"
+                accept="image/*"
+                onChange={handleCoverChange}
+                className="w-full p-2 rounded-lg border border-gray-300 dark:border-zinc-700 bg-gray-50 dark:bg-gray-800 cursor-pointer"
+              />
+              {coverImage && (
+                <div className="mt-3">
+                  <img
+                    src={coverImage}
+                    alt="کاور مقاله"
+                    className="rounded-lg shadow-md max-h-64 object-cover"
+                  />
+                </div>
+              )}
+            </div>
+
+            <div>
+              <label className="block mb-2 text-sm font-semibold">
+                متن مقاله
+              </label>
               <TextEditor value={content} onChange={setContent} />
             </div>
 
@@ -148,7 +207,9 @@ export default function NewBlog() {
             </div>
 
             <div>
-              <label className="block mb-3 text-sm font-semibold">دسته‌بندی مقاله</label>
+              <label className="block mb-3 text-sm font-semibold">
+                دسته‌بندی مقاله
+              </label>
               <div className="flex flex-wrap gap-3">
                 {categoryOptions.map((cat) => (
                   <button
@@ -209,7 +270,9 @@ export default function NewBlog() {
             </div>
 
             <div>
-              <label className="block mb-2 text-sm font-semibold">نام نویسنده</label>
+              <label className="block mb-2 text-sm font-semibold">
+                نام نویسنده
+              </label>
               <input
                 type="text"
                 value={author}

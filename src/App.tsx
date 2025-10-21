@@ -20,6 +20,7 @@ import AdminInfo from "./pages/AdminInfo";
 import Sessions from "./pages/Sessions";
 import NewBlog from "./pages/NewBlog";
 import BlogsList from "./pages/BlogsList";
+import { ArticleProvider } from "./context/ArticleContext";
 
 function AppContent() {
   const location = useLocation();
@@ -52,9 +53,11 @@ function AppContent() {
 function App() {
   return (
     <ThemeProvider>
+      <ArticleProvider>
       <Router>
         <AppContent />
       </Router>
+      </ArticleProvider>
     </ThemeProvider>
   );
 }

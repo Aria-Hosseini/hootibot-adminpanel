@@ -44,7 +44,6 @@ export default function NewBlog() {
 
   const removeTag = (tag: string) => setTags(tags.filter((t) => t !== tag));
 
-  // 🟢 بررسی اینکه همه فیلدها پر شدن
   const allFieldsFilled =
     title &&
     content &&
@@ -54,7 +53,7 @@ export default function NewBlog() {
     seoTitle &&
     metaDescription &&
     focusKeyword &&
-    coverImage; // کاور هم اضافه شد
+    coverImage;
 
   const handleSubmit = async () => {
     const articleData = {
@@ -89,7 +88,6 @@ export default function NewBlog() {
     }
   };
 
-  // 🟣 تابع آپلود تصویر کاور
   const handleCoverChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
@@ -147,7 +145,6 @@ export default function NewBlog() {
               />
             </div>
 
-            {/* 🟣 آپلود کاور مقاله */}
             <div>
               <label className="block mb-2 text-sm font-semibold">
                 تصویر کاور مقاله

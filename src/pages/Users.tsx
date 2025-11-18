@@ -13,6 +13,10 @@ import {
   FaClock,
   FaPowerOff,
   FaPlay,
+  FaEdit,
+  FaCheck,
+  FaIdCard,
+  FaUserTag,
 } from "react-icons/fa";
 import { FiSmartphone } from "react-icons/fi";
 
@@ -21,11 +25,14 @@ export default function Users() {
     id: number;
     name: string;
     lastName: string;
+    username: string;
     phone: string;
     email: string;
     subscribtion: string;
     accountType: "حقیقی" | "حقوقی";
     company?: string;
+    registrationNumber?: string;
+    registrarName?: string;
   };
 
   type Bot = {
@@ -39,12 +46,12 @@ export default function Users() {
   };
 
   const [customers, setCustomers] = useState<Customer[]>([
-    { id: 1, name: "آریا", lastName: "حسینی", phone: "09123456789", email: "aria@gmail.com", subscribtion: "طلایی", accountType: "حقیقی" },
-    { id: 2, name: "نیما", lastName: "کریمی", phone: "09121111111", email: "nima@gmail.com", subscribtion: "نقره‌ای", accountType: "حقوقی", company: "شرکت تجارت آفتاب" },
-    { id: 3, name: "سارا", lastName: "محمدی", phone: "09351234567", email: "sara.m@gmail.com", subscribtion: "برنزی", accountType: "حقیقی" },
-    { id: 4, name: "رضا", lastName: "جعفری", phone: "09129876543", email: "reza.j@gmail.com", subscribtion: "طلایی", accountType: "حقوقی", company: "شرکت توسعه فردا" },
-    { id: 5, name: "مریم", lastName: "کاظمی", phone: "09381234567", email: "maryam.k@gmail.com", subscribtion: "نقره‌ای", accountType: "حقیقی" },
-    { id: 6, name: "علی", lastName: "رستمی", phone: "09125551234", email: "ali.r@gmail.com", subscribtion: "طلایی", accountType: "حقوقی", company: "شرکت فناوری هوشمند" },
+    { id: 1, name: "آریا", lastName: "حسینی", username: "aria_hosseini", phone: "09123456789", email: "aria@gmail.com", subscribtion: "طلایی", accountType: "حقیقی" },
+    { id: 2, name: "نیما", lastName: "کریمی", username: "nima_karimi", phone: "09121111111", email: "nima@gmail.com", subscribtion: "نقره‌ای", accountType: "حقوقی", company: "شرکت تجارت آفتاب", registrationNumber: "123456789", registrarName: "نیما کریمی" },
+    { id: 3, name: "سارا", lastName: "محمدی", username: "sara_mohammadi", phone: "09351234567", email: "sara.m@gmail.com", subscribtion: "برنزی", accountType: "حقیقی" },
+    { id: 4, name: "رضا", lastName: "جعفری", username: "reza_jafari", phone: "09129876543", email: "reza.j@gmail.com", subscribtion: "طلایی", accountType: "حقوقی", company: "شرکت توسعه فردا", registrationNumber: "987654321", registrarName: "رضا جعفری" },
+    { id: 5, name: "مریم", lastName: "کاظمی", username: "maryam_kazemi", phone: "09381234567", email: "maryam.k@gmail.com", subscribtion: "نقره‌ای", accountType: "حقیقی" },
+    { id: 6, name: "علی", lastName: "رستمی", username: "ali_rostami", phone: "09125551234", email: "ali.r@gmail.com", subscribtion: "طلایی", accountType: "حقوقی", company: "شرکت فناوری هوشمند", registrationNumber: "456789123", registrarName: "علی رستمی" },
   ]);
 
   const [bots, setBots] = useState<Bot[]>([
@@ -72,8 +79,39 @@ export default function Users() {
   const [sortOrder, setSortOrder] = useState("");
   const [selectedCustomer, setSelectedCustomer] = useState<Customer | null>(null);
 
+  // ویرایش فیلدها
+  const [editingField, setEditingField] = useState<string | null>(null);
+  const [tempValue, setTempValue] = useState("");
+
+  const startEdit = (field: string, value: string) => {
+    setEditingField(field);
+    setTempValue(value);
+  };
+
+  const saveEdit = () => {
+    if (!selectedCustomer) return;
+
+    let updated = { ...selectedCustomer };
+    
+    if (editingField === "fullName") {
+      // تقسیم مقدار وارد شده به نام و نام خانوادگی
+      const names = tempValue.split(" ");
+      updated.name = names[0] || "";
+      updated.lastName = names.slice(1).join(" ") || "";
+    } else {
+      updated = { ...selectedCustomer, [editingField!]: tempValue };
+    }
+
+    setCustomers((prev) =>
+      prev.map((c) => (c.id === selectedCustomer.id ? updated : c))
+    );
+
+    setSelectedCustomer(updated);
+    setEditingField(null);
+  };
+
   const filteredCustomers = customers
-    .filter((item) => item.name.toLowerCase().includes(query.toLowerCase()))
+    .filter((item) => item.name.toLowerCase().includes(query.toLowerCase()) || item.username.toLowerCase().includes(query.toLowerCase()))
     .sort((a, b) => {
       if (sortOrder === "newest") return b.id - a.id;
       if (sortOrder === "oldest") return a.id - b.id;
@@ -114,7 +152,7 @@ export default function Users() {
 
             <input
               type="text"
-              placeholder="جستجو"
+              placeholder="جستجو بر اساس نام یا نام کاربری"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               className="w-full md:w-auto p-3 bg-white shadow-2xl rounded-xl border border-indigo-500
@@ -135,11 +173,11 @@ export default function Users() {
             </select>
           </div>
 
-            <div className="py-1 flex flex-row space-x-1 pb-2">
-              <MdFactCheck size={22} className="text-gray-700 dark:text-amber-50" />
-              <span className="text-gray-800 dark:text-amber-50">تعداد کاربران: </span>
-              <span className="text-gray-800 dark:text-amber-50">{customers.length}</span>
-            </div>
+          <div className="py-1 flex flex-row space-x-1 pb-2">
+            <MdFactCheck size={22} className="text-gray-700 dark:text-amber-50" />
+            <span className="text-gray-800 dark:text-amber-50">تعداد کاربران: </span>
+            <span className="text-gray-800 dark:text-amber-50">{customers.length}</span>
+          </div>
 
           {filteredCustomers.map((item) => (
             <div
@@ -155,6 +193,9 @@ export default function Users() {
                 <div>
                   <p className="font-semibold text-gray-800 dark:text-gray-100">
                     <FaUser className="inline ml-1" /> {item.name} {item.lastName}
+                  </p>
+                  <p className="text-sm text-gray-600 dark:text-gray-300">
+                    <FaUserTag className="inline ml-1 text-blue-500" /> نام کاربری: {item.username}
                   </p>
                   <p className="text-sm text-gray-600 dark:text-gray-300">
                     <FaCrown className="inline ml-1 text-yellow-500" /> اشتراک: {item.subscribtion}
@@ -199,14 +240,207 @@ export default function Users() {
               اطلاعات کاربر <FaUser className="inline text-indigo-500" />
             </h3>
 
-            <ul className="space-y-2 text-gray-700 dark:text-gray-200 mb-6 text-right">
-              <li><FaUser className="inline ml-2 text-indigo-500" /> نام و نام خانوادگی: {selectedCustomer.name} {selectedCustomer.lastName}</li>
-              <li><FaPhone className="inline ml-2 text-indigo-500" /> شماره موبایل: {selectedCustomer.phone}</li>
-              <li><FaEnvelope className="inline ml-2 text-indigo-500" /> ایمیل: {selectedCustomer.email}</li>
+            <ul className="space-y-3 text-gray-700 dark:text-gray-200 mb-6 text-right">
+
+              <li className="flex justify-between items-center">
+                <div>
+                  <FaUser className="inline ml-2 text-indigo-500" />
+                  {editingField === "fullName" ? (
+                    <input
+                      value={tempValue}
+                      onChange={(e) => setTempValue(e.target.value)}
+                      className="bg-gray-200 dark:bg-gray-700 p-1 rounded mx-2 w-40"
+                      placeholder="نام و نام خانوادگی"
+                    />
+                  ) : (
+                    <span>نام و نام خانوادگی: {selectedCustomer.name} {selectedCustomer.lastName}</span>
+                  )}
+                </div>
+
+                {editingField === "fullName" ? (
+                  <FaCheck
+                    onClick={saveEdit}
+                    className="text-green-500 cursor-pointer"
+                  />
+                ) : (
+                  <FaEdit
+                    onClick={() => startEdit("fullName", `${selectedCustomer.name} ${selectedCustomer.lastName}`)}
+                    className="text-indigo-500 cursor-pointer"
+                  />
+                )}
+              </li>
+
+              <li className="flex justify-between items-center">
+                <div>
+                  <FaUserTag className="inline ml-2 text-indigo-500" />
+                  {editingField === "username" ? (
+                    <input
+                      value={tempValue}
+                      onChange={(e) => setTempValue(e.target.value)}
+                      className="bg-gray-200 dark:bg-gray-700 p-1 rounded mx-2 w-40"
+                      placeholder="نام کاربری"
+                    />
+                  ) : (
+                    <span>نام کاربری: {selectedCustomer.username}</span>
+                  )}
+                </div>
+
+                {editingField === "username" ? (
+                  <FaCheck
+                    onClick={saveEdit}
+                    className="text-green-500 cursor-pointer"
+                  />
+                ) : (
+                  <FaEdit
+                    onClick={() => startEdit("username", selectedCustomer.username)}
+                    className="text-indigo-500 cursor-pointer"
+                  />
+                )}
+              </li>
+
+              <li className="flex justify-between items-center">
+                <div>
+                  <FaPhone className="inline ml-2 text-indigo-500" />
+                  {editingField === "phone" ? (
+                    <input
+                      value={tempValue}
+                      onChange={(e) => setTempValue(e.target.value)}
+                      className="bg-gray-200 dark:bg-gray-700 p-1 rounded mx-2"
+                    />
+                  ) : (
+                    <span>شماره موبایل: {selectedCustomer.phone}</span>
+                  )}
+                </div>
+
+                {editingField === "phone" ? (
+                  <FaCheck
+                    onClick={saveEdit}
+                    className="text-green-500 cursor-pointer"
+                  />
+                ) : (
+                  <FaEdit
+                    onClick={() => startEdit("phone", selectedCustomer.phone)}
+                    className="text-indigo-500 cursor-pointer"
+                  />
+                )}
+              </li>
+
+              <li className="flex justify-between items-center">
+                <div>
+                  <FaEnvelope className="inline ml-2 text-indigo-500" />
+                  {editingField === "email" ? (
+                    <input
+                      value={tempValue}
+                      onChange={(e) => setTempValue(e.target.value)}
+                      className="bg-gray-200 dark:bg-gray-700 p-1 rounded mx-2"
+                    />
+                  ) : (
+                    <span>ایمیل: {selectedCustomer.email}</span>
+                  )}
+                </div>
+
+                {editingField === "email" ? (
+                  <FaCheck
+                    onClick={saveEdit}
+                    className="text-green-500 cursor-pointer"
+                  />
+                ) : (
+                  <FaEdit
+                    onClick={() => startEdit("email", selectedCustomer.email)}
+                    className="text-indigo-500 cursor-pointer"
+                  />
+                )}
+              </li>
+
               <li><FaCrown className="inline ml-2 text-indigo-500" /> نوع اشتراک: {selectedCustomer.subscribtion}</li>
               <li><FaBuilding className="inline ml-2 text-indigo-500" /> نوع حساب: {selectedCustomer.accountType}</li>
+
               {selectedCustomer.accountType === "حقوقی" && (
-                <li><FaBuilding className="inline ml-2 text-indigo-500" /> نام شرکت: {selectedCustomer.company}</li>
+                <>
+                  <li className="flex justify-between items-center">
+                    <div>
+                      <FaBuilding className="inline ml-2 text-indigo-500" />
+                      {editingField === "company" ? (
+                        <input
+                          value={tempValue}
+                          onChange={(e) => setTempValue(e.target.value)}
+                          className="bg-gray-200 dark:bg-gray-700 p-1 rounded mx-2"
+                          placeholder="نام شرکت"
+                        />
+                      ) : (
+                        <span>نام شرکت: {selectedCustomer.company}</span>
+                      )}
+                    </div>
+
+                    {editingField === "company" ? (
+                      <FaCheck
+                        onClick={saveEdit}
+                        className="text-green-500 cursor-pointer"
+                      />
+                    ) : (
+                      <FaEdit
+                        onClick={() => startEdit("company", selectedCustomer.company || "")}
+                        className="text-indigo-500 cursor-pointer"
+                      />
+                    )}
+                  </li>
+
+                  <li className="flex justify-between items-center">
+                    <div>
+                      <FaIdCard className="inline ml-2 text-indigo-500" />
+                      {editingField === "registrationNumber" ? (
+                        <input
+                          value={tempValue}
+                          onChange={(e) => setTempValue(e.target.value)}
+                          className="bg-gray-200 dark:bg-gray-700 p-1 rounded mx-2"
+                          placeholder="شماره ثبت شرکت"
+                        />
+                      ) : (
+                        <span>شماره ثبت شرکت: {selectedCustomer.registrationNumber}</span>
+                      )}
+                    </div>
+
+                    {editingField === "registrationNumber" ? (
+                      <FaCheck
+                        onClick={saveEdit}
+                        className="text-green-500 cursor-pointer"
+                      />
+                    ) : (
+                      <FaEdit
+                        onClick={() => startEdit("registrationNumber", selectedCustomer.registrationNumber || "")}
+                        className="text-indigo-500 cursor-pointer"
+                      />
+                    )}
+                  </li>
+
+                  <li className="flex justify-between items-center">
+                    <div>
+                      <FaUser className="inline ml-2 text-indigo-500" />
+                      {editingField === "registrarName" ? (
+                        <input
+                          value={tempValue}
+                          onChange={(e) => setTempValue(e.target.value)}
+                          className="bg-gray-200 dark:bg-gray-700 p-1 rounded mx-2"
+                          placeholder="نام فرد ثبت کننده"
+                        />
+                      ) : (
+                        <span>نام فرد ثبت کننده: {selectedCustomer.registrarName}</span>
+                      )}
+                    </div>
+
+                    {editingField === "registrarName" ? (
+                      <FaCheck
+                        onClick={saveEdit}
+                        className="text-green-500 cursor-pointer"
+                      />
+                    ) : (
+                      <FaEdit
+                        onClick={() => startEdit("registrarName", selectedCustomer.registrarName || "")}
+                        className="text-indigo-500 cursor-pointer"
+                      />
+                    )}
+                  </li>
+                </>
               )}
             </ul>
 
@@ -219,8 +453,8 @@ export default function Users() {
               </button>
             </div>
 
-            <div className="border-t border-gray-300 dark:border-gray-600 pt-4">
-              <h4 className="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-3 text-center">
+            <div className="border-t border-gray-300 dark:border-gray-600 pt-2">
+              <h4 className="text-lg font-semibold text-gray-800 dark:text-gray-100  text-center">
                 <FaRobot className="inline ml-2 text-indigo-500" /> ربات‌های فعال کاربر
               </h4>
 
@@ -269,7 +503,7 @@ export default function Users() {
               )}
             </div>
 
-            <div className="mt-6 text-center">
+            <div className="mt-2 text-center">
               <button
                 onClick={() => setSelectedCustomer(null)}
                 className="bg-indigo-600 text-white px-6 py-2 rounded-xl hover:bg-indigo-700 transition cursor-pointer"
